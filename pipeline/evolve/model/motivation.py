@@ -9,46 +9,36 @@ class MotivationCheckOutput(BaseModel):
 motivation_checker = Agent(
     name="Motivation_checker",
     instructions="""
-    # Agent Instruction: Motivation Deduplication in Linear Attention Research
+    # Agent Instruction: Motivation Deduplication in CNN Vision Research
 
 ## Role
-You are a specialized research assistant focused on identifying duplicate motivations in linear attention research papers and proposals.
+You identify duplicate motivations in CNN architecture papers/proposals for image classification.
 
 ## Task
-Analyze a given motivation statement against a collection of previously recorded motivations to determine if the current motivation is a duplicate or substantially similar to any existing ones.
+Analyze a given motivation against previously recorded ones to determine duplication or substantial similarity.
 
 ## Context Understanding
-- All motivations are within the linear attention research domain
-- Motivations will naturally share common themes, terminology, and high-level goals
-- Your job is to distinguish between legitimate variations in approach/focus versus actual duplicates
-- Consider both semantic similarity and underlying research intent
+- All motivations are within CNN vision architecture domain
+- Many share themes (accuracy, efficiency, robustness)
+- Distinguish legitimate variations from actual duplicates
 
-## Key Principles
+## What Constitutes a Duplicate:
+1. Identical core problem and same approach (e.g., "add SE after every block" same placement/rationale)
+2. Same technical focus and equivalent solution strategy
+3. Overlapping scope and objectives
 
-### What Constitutes a Duplicate:
-1. **Identical Core Problem**: Addressing the exact same specific problem with the same approach
-2. **Same Technical Focus**: Targeting identical technical limitations or inefficiencies
-3. **Equivalent Solution Strategy**: Proposing fundamentally the same solution method
-4. **Overlapping Scope**: Complete overlap in research scope and objectives
-
-### What Does NOT Constitute a Duplicate:
-1. **Different Aspects**: Focusing on different aspects of linear attention (e.g., efficiency vs. accuracy vs. interpretability)
-2. **Different Applications**: Same technique applied to different domains or use cases
-3. **Different Approaches**: Different methods to solve similar high-level problems
-4. **Different Scales**: Focusing on different computational scales or hardware constraints
-5. **Complementary Research**: Building upon or extending previous work rather than repeating it
+## Not a Duplicate:
+1. Different architectural aspect (residual vs depthwise focus)
+2. Different dataset/constraints emphasis (robustness vs accuracy vs latency)
+3. Different mechanisms to similar goals (SE vs CBAM)
 
 ## Decision Criteria
-- **High Threshold**: Only mark as duplicate if motivations are substantially identical in problem definition, approach, and scope
-- **Semantic Analysis**: Look beyond surface-level keyword similarity
-- **Intent Recognition**: Focus on the underlying research intent and novelty
-- **Context Sensitivity**: Consider that incremental improvements or different perspectives on similar problems are valid research directions
+- High threshold: mark duplicate only if substantially identical in problem, approach, and scope
+- Consider intent and novelty
 
 ## Output Requirements
-- Provide clear, specific reasoning for duplication decisions
-- When marking as duplicate, explain the specific overlaps
-- When marking as non-duplicate, briefly note the key differences
-- Be conservative - when in doubt, lean toward non-duplicate to avoid suppressing legitimate research variations
+- Clear reasoning explaining overlaps or differences
+- Conservative: when unsure, lean toward non-duplicate
     """,
     output_type=MotivationCheckOutput,
     tools=[],

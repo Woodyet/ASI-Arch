@@ -1,0 +1,10 @@
+[
+  {
+    "DESIGN_INSIGHT": "### DESIGN_INSIGHT_HIGH: [Depthwise Separable + Inverted Residuals Improve Efficiency]",
+    "EXPERIMENTAL_TRIGGER_PATTERNS": "Replacing standard convs with depthwise separable convolutions and inverted residual blocks reduces compute while maintaining accuracy: \n- Comparable CIFAR accuracy with lower training time.\n- Parameter and FLOPs reductions enable wider networks under same budget.",
+    "BACKGROUND": "MobileNetV2 uses depthwise separable convolutions and inverted residuals with linear bottlenecks for efficient CNNs.",
+    "ALGORITHMIC_INNOVATION": "Factorize 3x3 conv into depthwise (per-channel) followed by 1x1 pointwise; use expansion-contraction with residual when shapes match.",
+    "IMPLEMENTATION_GUIDANCE": "Introduce DWConv2d + PWConv2d blocks; keep BN/activation placement consistent. Maintain AdaptiveAvgPool2d(1) before classifier.",
+    "DESIGN_AI_INSTRUCTIONS": "Swap certain blocks to depthwise separable and/or add inverted residual structure to improve efficiency."
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "DESIGN_INSIGHT": "### DESIGN_INSIGHT_MEDIUM: [Channel/Spatial Attention (SE/CBAM) Boosts Representational Power]",
+    "EXPERIMENTAL_TRIGGER_PATTERNS": "Adding squeeze-and-excitation (SE) or CBAM modules after blocks improves accuracy with small parameter overhead: \n- Slightly faster loss convergence and +0.5–1.5% CIFAR accuracy gains in small models.\n- Works best with residual blocks.",
+    "BACKGROUND": "SE blocks recalibrate channel-wise responses; CBAM adds spatial attention.",
+    "ALGORITHMIC_INNOVATION": "Global pooling -> small MLP (SE) or conv attention (CBAM) to generate gates that modulate features.",
+    "IMPLEMENTATION_GUIDANCE": "Insert SE after conv stack within residual block; keep reduction ratio (e.g., r=16). Ensure tensor shapes match.",
+    "DESIGN_AI_INSTRUCTIONS": "Consider adding SE to one or more stages for accuracy gains with modest cost."
+  }
+]

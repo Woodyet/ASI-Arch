@@ -130,6 +130,25 @@ cd pipeline
 python pipeline.py
 ```
 
+# ASI-Arch Vision CNN Experiments
+
+This repository now runs architecture evolution experiments on computer vision CNNs (e.g., CIFAR-10), replacing the former linear-attention transformer focus.
+
+Quick start:
+- Training script: `./pipeline/files/train_cnn.sh <run_name>`
+- Model under evolution: `pipeline/files/vision_cnn.py` (`VisionCNN` and `build_model`)
+- Results:
+  - Training loss CSV: `pipeline/files/analysis/loss.csv`
+  - Test benchmark CSV: `pipeline/files/analysis/benchmark.csv` (CIFAR10_Acc)
+
+Pipeline:
+- Agents (planner/checker/debugger/analyzer/judger) prompts are adapted to CNNs
+- RAG: replace cognition papers with CNN references (ResNet, MobileNetV2, EfficientNet, SE/CBAM, etc.)
+
+Run continuous pipeline:
+- Configure database and RAG endpoints in `pipeline/config.py` if needed
+- `python pipeline/pipeline.py`
+
 ## 🔧 Framework Components
 
 ASI-Arch is composed of three interconnected systems working in concert to achieve autonomous scientific discovery.
