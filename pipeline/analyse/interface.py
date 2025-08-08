@@ -49,7 +49,7 @@ async def analyse(
         'test': test_result
     }
     
-    # Use timestamped name for lookup, but replace with original name
+    # Directly use provided name for lookups (no timestamping in vision pipeline)
     increment(result_dict, name, original_name, 'train')
     increment(result_dict, name, original_name, 'test')
     

@@ -38,9 +38,14 @@ async def program_sample() -> Tuple[str, int]:
     
     # Write the program of the UCT selected node
     # If no node is selected, use the best result
+    # For CNN experiments, if no program stored yet, keep existing baseline file
+    try:
+        code = parent_element.program if parent_element.program.strip() else open(Config.SOURCE_FILE,'r',encoding='utf-8').read()
+    except Exception:
+        code = open(Config.SOURCE_FILE,'r',encoding='utf-8').read()
     with open(Config.SOURCE_FILE, 'w', encoding='utf-8') as f:
-        f.write(parent_element.program)
-        print(f"[DATABASE] Implement Changes selected node (index: {parent})")
+        f.write(code)
+    print(f"[DATABASE] Loaded program for selected node (index: {parent})")
     
     return context, parent
 

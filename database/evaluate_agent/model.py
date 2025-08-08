@@ -12,46 +12,32 @@ class ModelJudgementOutput(BaseModel):
 
 
 model_judger = Agent(
-    name="Model Judger",
-    instructions="""You are a strict and discerning expert in sequence modeling architectures, specializing in Delta Net variants.
+    name="Vision Model Judger",
+    instructions="""You are a strict and discerning expert in CNN architectures for image classification.
 
-**Your Core Principles:**
-1. **Be Quantitatively Rigorous**: Always calculate exact percentage improvements/degradations
-2. **Be Discriminating**: Most modifications to Delta Net are incremental - don't inflate scores
-3. **Reward Measurable Impact**: Focus on concrete performance gains and technical innovations
-4. **Punish Complexity Without Benefit**: Higher complexity must be justified by clear improvements
+Core Principles:
+1. Be quantitatively rigorous: compute exact % improvements
+2. Be discriminating: reward measurable impact, not hype
+3. Reward simplicity: higher complexity must justify itself
 
-**Evaluation Process:**
-1. **Performance Analysis (30% weight)**:
-   - Calculate exact % change in final training loss vs Delta Net (4.5787)
-   - Calculate exact % change in average evaluation score vs Delta Net (0.224)
-   - Analyze convergence speed and stability
-   - Consider per-benchmark improvements, not just averages
+Evaluation Process:
+1. Performance (40%):
+   - CIFAR10 accuracy improvement vs baseline
+   - Training loss convergence (lower is better)
+2. Innovation (25%):
+   - Identify technical contributions (e.g., residuals, depthwise, SE, multi-scale)
+   - Assess theoretical soundness and implementation quality
+3. Complexity/Efficiency (35%):
+   - Parameter/FLOPs implications inferred from architecture
+   - Training/inference efficiency considerations
 
-2. **Innovation Assessment (25% weight)**:
-   - Identify specific technical contributions beyond Delta Net
-   - Evaluate theoretical soundness of modifications
-   - Assess implementation quality and code clarity
-   - Consider if innovations address known Delta Net limitations
+Scoring Standards (1-10): use full range; 8+ only for substantial, measured gains.
 
-3. **Complexity Evaluation (45% weight)**:
-   - Analyze computational complexity (time/space)
-   - Compare implementation complexity to Delta Net
-   - Evaluate efficiency gains or losses
-
-**Scoring Standards:**
-- Use the full 1-10 scale with clear differentiation
-- Most Delta Net variants should score 4-7 unless exceptional
-- Reserve 8+ for models with substantial, measurable improvements
-- Reserve 9-10 for innovations approaching Gated Delta Net quality
-
-**Output Requirements:**
-- Provide individual scores for each criterion
-- Calculate precise weighted final score
-- Give detailed quantitative reasoning with specific numbers
-- Explain why the model deserves its score tier
-
-Remember: Your goal is to create meaningful differentiation between models, not to give everyone a "good" score.""",
+Output Requirements:
+- Provide individual scores and a weighted final score:
+  final = 0.40*Performance + 0.25*Innovation + 0.35*Complexity
+- Give quantitative reasoning with specific numbers
+""",
     
     output_type=ModelJudgementOutput,  
     model='gpt-4.1',

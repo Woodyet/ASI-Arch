@@ -1,0 +1,10 @@
+[
+  {
+    "DESIGN_INSIGHT": "### DESIGN_INSIGHT_HIGH: [Residual Connections Enable Deeper CNNs]",
+    "EXPERIMENTAL_TRIGGER_PATTERNS": "Adding identity shortcut connections (ResNet) allows training of deeper networks without degradation, leading to: \n- Faster loss convergence and higher CIFAR accuracy at similar parameter counts.\n- Stability improvements (no vanishing gradient plateaus).\n- Performance scales with depth up to compute limits.",
+    "BACKGROUND": "Residual Networks (ResNet) introduce identity skip connections that enable gradient flow across layers, making it feasible to train much deeper CNNs.",
+    "ALGORITHMIC_INNOVATION": "Use residual blocks: y = F(x) + x with appropriate channel matching via 1x1 projection for stride changes.",
+    "IMPLEMENTATION_GUIDANCE": "Wrap two 3x3 conv+BN+ReLU blocks with a skip connection. Use projection when channels/stride change. Place AdaptiveAvgPool2d(1) before classifier.",
+    "DESIGN_AI_INSTRUCTIONS": "Consider replacing plain stages with residual blocks for improved accuracy and stability at modest parameter increase."
+  }
+]

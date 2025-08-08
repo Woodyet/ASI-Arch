@@ -1,60 +1,56 @@
 def Debugger_input(motivation: str, previous_error: str) -> str:
-    return f"""# Debug Training Error
+    return f"""# Debug Training Error (Vision CNN)
 
 ## Design Motivation (Must Preserve)
 {motivation}
 
-## Training Error Log (Last Few Hundred Lines)
+## Training/Error Log (Last Few Hundred Lines)
 {previous_error}
 
 ## Task
-Analyze the training error log, read the architecture code, identify the issue, and fix it with minimal changes. The error originates from the architecture code - the training framework is correct.
+Analyze the error log, read the CNN architecture code, identify the issue, and fix it with minimal changes. The error originates from the architecture code - the training script is correct.
 
 ## Error Analysis Guidelines:
-- **Filter framework noise**: Ignore training framework addresses, paths, and irrelevant logs
+- **Filter framework noise**: Ignore dataloader paths and irrelevant stack traces
 - **Extract core error**: Find the actual error message that indicates the problem
-- **Identify error type**: Determine if it's a timeout/performance issue, runtime crash, or other failure
-- **Focus on architecture**: The root cause is in the target code file, not the framework
+- **Identify error type**: Timeout/performance bottleneck, runtime crash, or other failure
+- **Focus on architecture**: The root cause is in the target code file, not the training framework
 
 ## Key Constraints:
-- **Keep class name "DeltaNet"** - never change this
-- **NEVER delete @torch.compile** - critical for performance, never remove these decorators
-- **NEVER change standard parameter names** (d_model, hidden_size, num_heads, expand_k, expand_v, etc.)
-- **Preserve architectural design intent** - maintain the core motivation and algorithm
-- **Make minimal changes** - only fix what's necessary to resolve the error
+- **Keep main class name \"VisionCNN\"**
+- **Preserve model interface**: `build_model(num_classes: int)` must work
+- **Avoid changing training hyperparameters here**
+- **Preserve design intent** - maintain the core motivation
+- **Make minimal changes** - only fix what's necessary
 
 ## Fix Strategy Based on Error Type:
 
 ### For Timeout/Performance Issues:
-- **Identify complexity bottlenecks**: Look for O(N²) or higher operations
-- **Optimize nested loops**: Reduce loop complexity while preserving functionality  
-- **Improve chunking**: Ensure efficient chunked processing patterns
-- **Eliminate redundant computation**: Remove unnecessary repeated operations
-- **Maintain sub-quadratic complexity**: Ensure O(N log N) or better scaling
+- Optimize conv channel widths and strides sensibly
+- Ensure use of `nn.AdaptiveAvgPool2d(1)` avoids large fully-connected layers
+- Remove redundant ops in forward
+- Favor in-place activations and fused ops
 
 ### For Runtime Crashes:
-- **Fix tensor shape mismatches**: Correct dimensions and broadcasting
-- **Resolve device issues**: Ensure proper CUDA/CPU placement
-- **Handle numerical instability**: Add safeguards for NaN/infinity
-- **Fix interface errors**: Correct function signatures and parameters
+- Fix shape/channel mismatches between blocks
+- Ensure `BatchNorm2d` channels match conv outputs
+- Handle device and dtype issues
+- Guard against empty batches
+
+### For Numerical Issues:
+- Check for NaNs from invalid operations
+- Ensure loss receives logits with correct shape [N, C]
 
 ## Process:
-1. **Filter and extract key error** from the log (ignore framework noise and focus on actual issue)
-2. **Use read_code_file** to examine the architecture implementation
-3. **Identify specific problem**:
-   - Timeout → complexity/performance optimization needed
-   - Crash → runtime error that needs fixing
-   - Other → specific implementation issue
-4. **Use write_code_file** to apply the targeted fix:
-   - For performance: optimize while preserving design intent
-   - For crashes: fix the specific runtime issue
-   - Always preserve @torch.compile and class names
+1. **Extract key error** from the log
+2. **Use read_code_file** to examine `VisionCNN` implementation
+3. **Identify specific problem** and minimal fix
+4. **Use write_code_file** to apply the fix
 5. **Report what was changed** and why
 
 ## Critical Reminders:
-- **Framework is correct** - don't blame training setup, focus on architecture code
-- **@torch.compile must stay** - provides major speedup, never remove
-- **Preserve design motivation** - fix implementation issues without changing the core algorithm
-- **Sub-quadratic complexity required** - optimize any operations that scale poorly
+- **Framework is correct** - focus on architecture code
+- **Preserve class names and interfaces**
+- **Keep the code CUDA-safe** when tensors are on GPU
 
 Focus on the root cause in the architecture code and make the minimal fix needed to resolve training failures."""
